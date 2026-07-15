@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinFlow 360 - Banking Intelligence Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">FinFlow <span>360</span></div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="overview-page">📊 Analytics Overview</a>
+                <a href="#" class="nav-item" data-target="pipeline-page">⚙️ Pipeline Monitor</a>
+                <a href="#" class="nav-item" data-target="lineage-page">🔗 Data Lineage</a>
+                <a href="#" class="nav-item" data-target="c360-page">👥 Customer 360</a>
+                <a href="#" class="nav-item" data-target="fraud-page">🛡️ Fraud Center</a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>Status: <span class="status-indicator"></span> Online</p>
+                <p>Data: PostgreSQL Warehouse</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- PAGE: OVERVIEW -->
+            <div id="overview-page" class="page-section active">
+                <header>
+                    <h2>Analytics Overview</h2>
+                    <p>Real-time Data Warehouse Insights</p>
+                </header>
+
+                <section class="overview-cards">
+                    <div class="card glass-effect">
+                        <h3>Total Customers</h3>
+                        <h2 id="total-customers">--</h2>
+                    </div>
+                    <div class="card glass-effect">
+                        <h3>Total Transactions</h3>
+                        <h2 id="total-transactions">--</h2>
+                    </div>
+                    <div class="card glass-effect">
+                        <h3>Total Volume (₹)</h3>
+                        <h2 id="total-volume">--</h2>
+                    </div>
+                </section>
+
+                <h2 class="section-title">Customer Analytics</h2>
+                <section class="charts-container">
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Customer Segmentation</h3>
+                        <canvas id="segmentationChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Top Spenders</h3>
+                        <canvas id="spendersChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper glass-effect">
+                        <h3>High-Value Customers (> ₹40k Balance)</h3>
+                        <canvas id="highValueChart"></canvas>
+                    </div>
+                </section>
+
+                <h2 class="section-title">Banking Analytics</h2>
+                <section class="charts-container-2">
+                    <div class="chart-wrapper glass-effect wide">
+                        <h3>Monthly Transaction Volume</h3>
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Revenue by City</h3>
+                        <canvas id="cityChart"></canvas>
+                    </div>
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Revenue by Account Type</h3>
+                        <canvas id="accountTypeChart"></canvas>
+                    </div>
+                </section>
+
+                <h2 class="section-title">Risk Analytics</h2>
+                <section class="grid-3">
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Low Balance Alerts (< ₹15k)</h3>
+                        <table class="data-table" id="lowBalanceTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Customer</th>
+                                            <th>Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                    </div>
+                    <div class="chart-wrapper glass-effect">
+                        <h3>High Frequency Activity</h3>
+                        <table class="data-table" id="highFreqTable">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Tx Count</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Suspicious Large Transactions</h3>
+                        <table class="data-table" id="suspiciousTable">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- PAGE: PIPELINE MONITOR -->
+            <div id="pipeline-page" class="page-section" style="display:none;">
+                <header>
+                    <h2>Data Pipeline Monitor</h2>
+                    <p>ETL Observability & Data Quality</p>
+                </header>
+                <section class="overview-cards">
+                    <div class="card glass-effect">
+                        <h3>Pipeline Status</h3>
+                        <h2 id="pipe-status" class="text-positive">--</h2>
+                    </div>
+                    <div class="card glass-effect">
+                        <h3>Last Successful Run</h3>
+                        <h2 id="pipe-last-run" style="font-size: 1.5rem; margin-top:0.5rem;">--</h2>
+                    </div>
+                    <div class="card glass-effect">
+                        <h3>Data Quality Score</h3>
+                        <h2 id="pipe-dq" class="text-positive">--</h2>
+                    </div>
+                    <div class="card glass-effect">
+                        <h3>Rows Processed</h3>
+                        <h2 id="pipe-rows">--</h2>
+                    </div>
+                </section>
+
+                <h2 class="section-title">Airflow DAG Visualization</h2>
+                <div class="dag-container glass-effect" id="dag-viz">
+                    <!-- Dynamic DAG nodes will go here -->
+                </div>
+            </div>
+
+            <!-- PAGE: DATA LINEAGE -->
+            <div id="lineage-page" class="page-section" style="display:none;">
+                <header>
+                    <h2>Data Lineage Explorer</h2>
+                    <p>Track data transformations from source to dashboard</p>
+                </header>
+                <div class="lineage-container glass-effect" style="padding:2rem;">
+                    <div class="lineage-graph">
+                        <div class="lineage-node source">CSV Sources<br><small>transactions.csv</small></div>
+                        <div class="lineage-arrow">→</div>
+                        <div class="lineage-node transform">Validation & Clean<br><small>Airflow Task</small></div>
+                        <div class="lineage-arrow">→</div>
+                        <div class="lineage-node warehouse">Star Schema<br><small>fact_transactions</small></div>
+                        <div class="lineage-arrow">→</div>
+                        <div class="lineage-node analytics">Dashboard<br><small>API Endpoints</small></div>
+                    </div>
+                    <div class="lineage-details" id="lineage-details"
+                        style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1rem; color:var(--text-muted); text-align:center;">
+                        <h3>Click a node to view metadata</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: CUSTOMER 360 -->
+            <div id="c360-page" class="page-section" style="display:none;">
+                <header class="flex-header">
+                    <div>
+                        <h2>Customer 360 Intelligence</h2>
+                        <p>Complete unified view of banking client</p>
+                    </div>
+                    <div class="search-box">
+                        <input type="text" id="c360-search" placeholder="Search customer name...">
+                        <button id="c360-btn" class="btn">Search</button>
+                    </div>
+                </header>
+
+                <div class="c360-grid">
+                    <!-- Profile Card -->
+                    <div class="card glass-effect profile-card">
+                        <div class="profile-header">
+                            <div class="avatar" id="c-initial">?</div>
+                            <div>
+                                <h3 id="c-name" style="color:#fff; font-size:1.5rem;">Loading...</h3>
+                                <p id="c-id" class="text-muted" style="font-size:0.8rem;">--</p>
+                            </div>
+                        </div>
+                        <div class="profile-details">
+                            <p><strong>Age:</strong> <span id="c-age">--</span></p>
+                            <p><strong>City:</strong> <span id="c-city">--</span></p>
+                            <p><strong>Occupation:</strong> <span id="c-job">--</span></p>
+                            <p><strong>Income:</strong> <span id="c-income">--</span></p>
+                            <p><strong>Credit Score:</strong> <span id="c-credit">--</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Intelligence Insights -->
+                    <div class="grid-2">
+                        <div class="card glass-effect ai-insight">
+                            <h3>Risk & Segment</h3>
+                            <h2 id="c-risk" class="text-positive">--</h2>
+                            <p id="c-segment" style="margin-top:0.5rem;">Segment: --</p>
+                            <p id="c-product" class="text-accent" style="margin-top:0.5rem; font-weight:bold;">Rec: --
+                            </p>
+                        </div>
+                        <div class="card glass-effect">
+                            <h3>Lifetime Value (Balance)</h3>
+                            <h2 id="c-ltv">--</h2>
+                            <div class="trend positive">High Value Target</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="charts-container" style="margin-top: 1.5rem;">
+                    <!-- Accounts Table -->
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Active Accounts</h3>
+                        <table class="data-table" id="c-accounts-table">
+                            <thead>
+                                <tr>
+                                    <th>Type</th>
+                                    <th>Account ID</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <!-- Transactions Table -->
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Recent Transactions</h3>
+                        <table class="data-table" id="c-tx-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Merchant</th>
+                                    <th>Type</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAGE: FRAUD CENTER -->
+            <div id="fraud-page" class="page-section" style="display:none;">
+                <header class="flex-header">
+                    <div>
+                        <h2>Fraud Detection Center</h2>
+                        <p>Real-time transaction monitoring and risk alerts</p>
+                    </div>
+                    <div
+                        style="display:flex; align-items:center; gap:0.5rem; background:rgba(239,68,68,0.1); padding:0.5rem 1rem; border-radius:20px; border:1px solid rgba(239,68,68,0.3);">
+                        <div class="status-indicator" style="background:var(--warning); margin:0;"></div>
+                        <span class="text-warning" style="font-size:0.9rem; font-weight:600;">System Active</span>
+                    </div>
+                </header>
+
+                <section class="overview-cards">
+                    <div class="card glass-effect" style="border: 1px solid rgba(239,68,68,0.4);">
+                        <h3 class="text-warning">Total Flagged</h3>
+                        <h2 id="fraud-flagged" class="text-warning">--</h2>
+                    </div>
+                    <div class="card glass-effect">
+                        <h3>Blocked Transactions</h3>
+                        <h2 id="fraud-blocked">--</h2>
+                    </div>
+                    <div class="card glass-effect">
+                        <h3>Under Review</h3>
+                        <h2 id="fraud-review">--</h2>
+                    </div>
+                    <div class="card glass-effect">
+                        <h3>System Fraud Rate</h3>
+                        <h2 id="fraud-rate">--</h2>
+                    </div>
+                </section>
+
+                <div class="c360-grid" style="margin-top:2rem;">
+                    <div class="chart-wrapper glass-effect">
+                        <h3 class="text-warning" style="margin-bottom:1.5rem;">⚠️ Critical Fraud Alerts</h3>
+                        <table class="data-table" id="fraud-alerts-table">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Merchant</th>
+                                    <th>Reason</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <div class="chart-wrapper glass-effect">
+                        <h3>Fraud by Category</h3>
+                        <canvas id="fraudCategoryChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
